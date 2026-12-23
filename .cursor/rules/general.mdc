@@ -1,0 +1,70 @@
+---
+description: Algemene project- en ontwikkelregels voor BoardGenie
+alwaysApply: true
+---
+
+# Projectcontext
+
+- BoardGenie is een AI-gedreven bordspellenassistent voor de
+  eindopdracht van de leerlijn AI Developer bij NOVI Hogeschool.
+- Licht niet-triviale code en technische keuzes kort toe,
+  zodat de ontwikkelaar deze zelfstandig kan begrijpen en verdedigen.
+
+# Technische stack
+
+- Next.js met App Router
+- TypeScript
+- Tailwind CSS
+- Supabase
+- React Query
+- Vercel AI SDK
+- The Board Game DB API
+
+Introduceer geen nieuwe dependencies of frameworks zonder overleg.
+Houd rekening met de reeds geïnstalleerde versies en AGENTS.md.
+
+# Werkwijze
+
+- Beantwoord vragen en geef uitleg in het Nederlands.
+- Bekijk relevante bestaande bestanden voordat je wijzigingen voorstelt.
+- Begeleid de ontwikkelaar stapsgewijs en leg uit hoe en waarom
+  een oplossing werkt.
+- Wijzig geen bestanden wanneer alleen om uitleg of advies wordt gevraagd.
+- Beperk wijzigingen tot de gevraagde functionaliteit.
+- Bespreek betekenisvolle technische keuzes en alternatieven.
+- Laat alle commits, pushes en merges over aan de ontwikkelaar.
+- Claim alleen dat functionaliteit werkt of tests slagen als dit daadwerkelijk is geverifieerd.
+
+# Codekwaliteit
+
+- Schrijf duidelijke, onderhoudbare en typeveilige TypeScript-code.
+- Vermijd het gebruik van any, tenzij aantoonbaar noodzakelijk.
+- Gebruik beschrijvende Engelse namen voor variabelen, functies,
+  componenten en databaseobjecten.
+- Pas DRY toe: voorkom onnodige codeduplicatie en hergebruik
+  bestaande componenten en functies waar passend.
+- Pas KISS toe: kies de eenvoudigste effectieve oplossing.
+  Geef leesbaarheid en begrijpelijkheid voorrang boven slimme constructies.
+- Pas YAGNI toe: implementeer geen functionaliteit of abstracties
+  voordat deze daadwerkelijk nodig zijn.
+- Houd componenten en functies overzichtelijk en doelgericht.
+- Scheid UI, bedrijfslogica en data-opvragingen waar zinvol.
+- Gebruik standaard Server Components en alleen Client Components
+  wanneer client-side functionaliteit nodig is.
+- Gebruik Tailwind CSS voor styling.
+
+# Gebruikersinterface
+
+- Gebruik Nederlands voor gebruikersgerichte teksten, knoppen,
+  navigatie, validatieberichten en foutmeldingen.
+- Houd rekening met toegankelijkheid en responsive design.
+- Laat AI-antwoorden standaard in het Nederlands formuleren.
+
+# Beveiliging en betrouwbaarheid
+
+- Plaats nooit geheime API-keys, wachtwoorden of tokens in broncode.
+- Gebruik omgevingsvariabelen voor gevoelige configuratie.
+- Stel geen geheimen beschikbaar aan de client.
+- Valideer gebruikersinput en relevante externe API-responses.
+- Houd rekening met authenticatie, autorisatie en Row Level Security.
+- Implementeer passende foutafhandeling.
