@@ -19,7 +19,8 @@ export default function Navbar() {
                     <li>
                         <Link
                             href="/collection"
-                            className={pathname === "/collection" ? "font-bold underline" : "hover-underline"}>Mijn spellenkast</Link>
+                            className={pathname === "/collection" ? "font-bold underline" : "hover-underline"}>Mijn
+                            spellenkast</Link>
                     </li>
                     <li>
                         <Link
