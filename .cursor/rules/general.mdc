@@ -52,6 +52,9 @@ Houd rekening met de reeds geïnstalleerde versies en AGENTS.md.
 - Gebruik standaard Server Components en alleen Client Components
   wanneer client-side functionaliteit nodig is.
 - Gebruik Tailwind CSS voor styling.
+- Voeg waar nodig korte, Nederlandstalige codecommentaren toe
+  die de werking, het doel of de reden achter niet-triviale code
+  verduidelijken. Vermijd overbodig commentaar bij vanzelfsprekende code.
 
 # Gebruikersinterface
 
