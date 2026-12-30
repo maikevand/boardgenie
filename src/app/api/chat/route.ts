@@ -16,23 +16,49 @@ export async function POST(request: Request) {
         );
     }
 
-    // Lees de chatberichten uit de request body
-    const {messages}: { messages: UIMessage[] } = await request.json();
+    try {
 
-    // Zet de chatberichten om naar berichten voor het AI-model.
-    const modelMessages = await convertToModelMessages(messages);
+        // Lees de request body en vang ongeldige JSON op.
+        const body = await request.json().catch(() => null);
 
-    // Genereer een gestreamed antwoord met het OpenAI-model.
-    const result = streamText({
-        model: openai("gpt-4o-mini"),
-        messages: modelMessages
-    });
+        // Controleer of de request een niet-lege array met berichten bevat.
+        if (!body || !Array.isArray(body.messages) || body.messages.length === 0) {
+            return Response.json(
+                {error: "Ongeldige chatberichten."},
+                {status: 400}
+            );
+        }
 
-    // Zet de modelstream om naar een response voor de chatinterface.
-    return createUIMessageStreamResponse({
-        stream: toUIMessageStream({
-            stream: result.stream,
-            originalMessages: messages
-        })
-    });
+        const messages: UIMessage[] = body.messages;
+
+        // Zet de chatberichten om naar berichten voor het AI-model.
+        const modelMessages = await convertToModelMessages(messages);
+
+        // Genereer een gestreamed antwoord met het OpenAI-model.
+        const result = streamText({
+            model: openai("gpt-4o-mini"),
+            messages: modelMessages
+        });
+
+        // Zet de modelstream om naar een response voor de chatinterface.
+        return createUIMessageStreamResponse({
+            stream: toUIMessageStream({
+                stream: result.stream,
+                originalMessages: messages,
+
+                // Handel fouten af die tijdens streaming ontstaan.
+                onError: (error) => {
+                    console.error("Fout tijdens AI-streaming:", error);
+                    return "Er ging iets mis bij het ophalen van een antwoord.";
+                }
+            })
+        });
+    } catch (error) {
+        console.error("Fout in /api/chat:", error);
+
+        return Response.json(
+            {error: "Er ging iets mis bij het ophalen van een antwoord."},
+            {status: 500}
+        );
+    }
 }
